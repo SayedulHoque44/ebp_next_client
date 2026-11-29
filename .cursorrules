@@ -1,0 +1,48 @@
+EBP NEXT CLIENT — AGENT RULES
+
+PROJECT
+Easy Bangla Patente: Italian driving-licence theory course for Bengali speakers (public site + student dashboard + admin panel).
+Shape A — frontend only: Next.js 16 App Router on Vercel, consuming an external REST API (NEXT_PUBLIC_API_URL, separate repo).
+This is LIVE PRODUCTION. Make minimal, reversible changes.
+
+BEFORE EVERY TASK — LOAD ONLY THE CONTEXT YOU NEED (AUTOMATIC)
+The user will not name docs. Decide from the task and read each doc once per session.
+Always read docs/06_Plan.md. Then:
+- New feature or "should we build X?": read docs/01_PRD.md (check Non-Goals first).
+- Pages, routes, navigation, buttons, forms, flows, loading/empty/error states: read docs/02_AppFlow.md.
+- Styling, layout, colors, fonts, spacing, animation, components: read docs/03_UI_Spec.md.
+- Dependencies, folders, API endpoints, env vars, security, deploy, commands: read docs/04_TRD.md.
+- Data fields, interfaces, stores, localStorage, login/sessions/permissions: read docs/05_Schema.md.
+- Tiny edit (typo, copy, one-line fix): read nothing else; open the file directly.
+Mixed task: read every matching doc. Unsure where code lives: use the docs/04_TRD.md folder structure.
+Docs are the source of truth. If code and docs disagree, stop and report.
+Save tokens: go straight to the files the docs point to; do not scan the whole repo.
+When the topic changes or the session gets long, suggest /clear (new topic) or /compact (same topic) in one line.
+
+AFTER EVERY COMPLETED TASK (AUTOMATIC)
+1. Run the relevant quality gates (commands below).
+2. Update docs/06_Plan.md: tick the step (or add a ticked step) plus a dated Changelog line; add discovered work as unchecked steps.
+3. If routes/screens, tokens, dependencies, API shapes, security or the project shape changed, update the matching doc briefly. Tiny edits need no doc update.
+
+HARD RULES
+- Never print, log or commit secrets. .env* files are gitignored; refer to variable names only. NEXT_PUBLIC_* values are public.
+- Never invent business facts (prices, stats, testimonials); use [TBD by owner].
+- The stack is locked (docs/04_TRD.md). No new or upgraded dependency without updating 04_TRD first. TanStack Query is v4.
+- Never rename routes or folders (propile, adminManagment, YTFreeVideo etc. are live URLs).
+- Security model: the API is the only real auth boundary. Client guards (PrivateRoute, AdminRoute, PaidOnlyRoute, useIsLocked) are UX only. The token is in localStorage, so never render unsanitised HTML.
+- Data safety: the client has no DB. Never call admin DELETE endpoints in testing against the production API.
+- Feature pattern: features/<Domain>/{interface,apis,hooks} -> components/features/<Page>/ -> app/.../page.tsx (metadata + one feature component).
+- Toasts via utils/toast.ts. Styles via tokens in styles/globals.css; no new raw hex.
+- Ask before destructive actions (deleting files, git history, git mv of folders, force push, env changes). Commit only when asked.
+
+COMMANDS (pnpm)
+- Dev: pnpm dev
+- Types: pnpm exec tsc --noEmit
+- Lint: pnpm lint (also husky pre-commit)
+- Tests: none configured
+- Build: pnpm build
+- Seed: not applicable (no DB in this repo)
+
+ENVIRONMENT NOTES
+- Windows 11, VS Code, Git Bash/PowerShell. Windows paths are case-insensitive but Vercel's Linux build is not; watch import casing (features/Auth vs git's features/auth, see docs/06_Plan.md step 4.6).
+- .env points at the API in use. Assume it is production unless told otherwise.
