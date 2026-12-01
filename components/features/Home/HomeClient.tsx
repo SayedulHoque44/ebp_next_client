@@ -16,6 +16,7 @@ import LatestBlog from "./LatestBlog/LatestBlog";
 import YTFreeVideo from "./YTFreeVideo";
 import YTFeedback from "./YTFeedback";
 import Poster from "./Poster/Poster";
+import PosterPopup from "./PosterPopup/PosterPopup";
 
 import { WAVE_CONFIGS } from "./config/waveConfigs";
 
@@ -32,6 +33,7 @@ const HomeClient = () => {
     <AOSProvider>
       <div className="relative overflow-hidden">
       <PinnedBlogWrapper />
+      <PosterPopup />
 
       {/* Hero Section - Dark Professional */}
       <SectionWithWave sectionName="hero" waveLayers={WAVE_CONFIGS.hero}>
