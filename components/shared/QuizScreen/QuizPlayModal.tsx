@@ -647,9 +647,9 @@ const QuizPlayModal: React.FC<QuizPlayModalProps> = ({
                 {/* Right: Question and Answers - Larger side */}
                 <div className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-4 md:gap-5 lg:gap-6">
                   {/* Question Section - Separate white box with increased height */}
-                  <div className="bg-white flex-1 rounded-lg p-3 sm:p-4 md:p-5 lg:p-6 xl:p-8 shadow-sm min-h-[200px] sm:min-h-[220px] md:min-h-[240px] lg:min-h-[260px] flex flex-col">
+                  <div className="bg-white flex-1 rounded-lg p-3 sm:p-4 md:p-5 lg:p-6 shadow-sm min-h-[200px] sm:min-h-[220px] md:min-h-[240px] lg:min-h-[260px] flex flex-col">
                     {/* Question Number */}
-                    <div className="mb-3 pb-3 sm:mb-4 md:mb-5 flex justify-end border-b border-gray-300">
+                    <div className="mb-3 pb-3 sm:mb-4 flex justify-end border-b border-gray-300">
                       <div className="flex items-center gap-1 sm:gap-1.5">
                         <span className="text-[10px] sm:text-xs md:text-sm text-gray-700">
                           Domanda numero
@@ -726,12 +726,12 @@ const QuizPlayModal: React.FC<QuizPlayModalProps> = ({
 
                   {/* Answer Options Section - Separate white box with gap */}
                   {currentQuestion && (
-                    <div className="bg-white rounded-lg p-2 sm:p-3 md:p-4 lg:p-6 shadow-sm">
+                    <div className="bg-white rounded-lg p-2 sm:p-3 lg:p-4 shadow-sm">
                       <div className="flex justify-center items-center gap-4">
                         {/* Vero (True) - with V letter */}
                         <button
                           onClick={() => handleAnswerSelect("V")}
-                          className="cursor-pointer flex flex-col items-center gap-2 sm:gap-2.5 md:gap-3"
+                          className="cursor-pointer flex flex-col items-center gap-1.5 sm:gap-2"
                         >
                           <span
                             className={`text-xs sm:text-sm md:text-base lg:text-lg font-medium ${
@@ -744,21 +744,21 @@ const QuizPlayModal: React.FC<QuizPlayModalProps> = ({
                           </span>
                           {/* Square with circle inside, containing V */}
                           <div
-                            className={`relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 border-2 border-[#00003a] rounded flex items-center justify-center transition-all ${
+                            className={`relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-18 lg:h-18 xl:w-20 xl:h-20 border-2 border-[#00003a] rounded flex items-center justify-center transition-all ${
                               answers[currentQuestionIndex] === "V"
                                 ? "bg-[#00003a]/10"
                                 : "bg-white hover:bg-gray-50"
                             }`}
                           >
                             <div
-                              className={`w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 xl:w-14 xl:h-14 rounded-full border-2 border-[#00003a] flex items-center justify-center ${
+                              className={`w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-11 lg:h-11 xl:w-12 xl:h-12 rounded-full border-2 border-[#00003a] flex items-center justify-center ${
                                 answers[currentQuestionIndex] === "V"
                                   ? "bg-[#00003a]"
                                   : "bg-white"
                               }`}
                             >
                               <span
-                                className={`text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold ${
+                                className={`text-base sm:text-lg md:text-xl lg:text-2xl font-bold ${
                                   answers[currentQuestionIndex] === "V"
                                     ? "text-white"
                                     : "text-[#00003a]"
@@ -804,7 +804,7 @@ const QuizPlayModal: React.FC<QuizPlayModalProps> = ({
                         {/* Falso (False) - with F letter */}
                         <button
                           onClick={() => handleAnswerSelect("F")}
-                          className="cursor-pointer flex flex-col items-center gap-2 sm:gap-2.5 md:gap-3"
+                          className="cursor-pointer flex flex-col items-center gap-1.5 sm:gap-2"
                         >
                           <span
                             className={`text-xs sm:text-sm md:text-base lg:text-lg font-medium ${
@@ -817,21 +817,21 @@ const QuizPlayModal: React.FC<QuizPlayModalProps> = ({
                           </span>
                           {/* Square with circle inside, containing F */}
                           <div
-                            className={`relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 border-2 border-[#00003a] rounded flex items-center justify-center transition-all ${
+                            className={`relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-18 lg:h-18 xl:w-20 xl:h-20 border-2 border-[#00003a] rounded flex items-center justify-center transition-all ${
                               answers[currentQuestionIndex] === "F"
                                 ? "bg-[#00003a]/10"
                                 : "bg-white hover:bg-gray-50"
                             }`}
                           >
                             <div
-                              className={`w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 xl:w-14 xl:h-14 rounded-full border-2 border-[#00003a] flex items-center justify-center ${
+                              className={`w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-11 lg:h-11 xl:w-12 xl:h-12 rounded-full border-2 border-[#00003a] flex items-center justify-center ${
                                 answers[currentQuestionIndex] === "F"
                                   ? "bg-[#00003a]"
                                   : "bg-white"
                               }`}
                             >
                               <span
-                                className={`text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold ${
+                                className={`text-base sm:text-lg md:text-xl lg:text-2xl font-bold ${
                                   answers[currentQuestionIndex] === "F"
                                     ? "text-white"
                                     : "text-[#00003a]"
