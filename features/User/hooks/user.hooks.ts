@@ -3,6 +3,8 @@ import {
   UseMutationOptions,
 } from "@tanstack/react-query";
 import {
+  IChangeUserPinRequest,
+  IChangeUserPinResponse,
   IUser,
   IUserCourseTimesRequest,
   IUserCourseTimesResponse,
@@ -68,6 +70,26 @@ const useUpdateSingleUserMutation = (
     { data: Partial<IUser>; userId: string }
   >(async (params) => {
     const response = await UserApis.updateSingleUserHandler(
+      params.data,
+      params.userId
+    );
+    return response;
+  }, options);
+};
+
+const useChangeUserPinMutation = (
+  options?: UseMutationOptions<
+    IChangeUserPinResponse,
+    AxiosError<{ message: string }>,
+    { data: IChangeUserPinRequest; userId: string },
+    unknown
+  >
+) => {
+  return useApiMutation<
+    IChangeUserPinResponse,
+    { data: IChangeUserPinRequest; userId: string }
+  >(async (params) => {
+    const response = await UserApis.changeUserPinHandler(
       params.data,
       params.userId
     );
@@ -161,6 +183,7 @@ const useDeleteUserCourseTimesMutation = (
 const UserHooks = {
   useGetUserQuery,
   useUpdateSingleUserMutation,
+  useChangeUserPinMutation,
   useLogoutAllDevicesMutation,
   useDeleteUserCourseTimesMutation,
   useGetSingleUserQuery,

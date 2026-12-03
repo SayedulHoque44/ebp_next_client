@@ -1,9 +1,5 @@
 import { ChangeEvent, useCallback, useEffect, useRef, useState } from "react";
-import {
-  errorMessages,
-  validatePin,
-  validationPatterns,
-} from "../utils/profileValidation";
+import { errorMessages, validationPatterns } from "../utils/profileValidation";
 import { IProfileUser } from "../types";
 
 type ProfileFormData = {
@@ -33,9 +29,7 @@ export const useProfileForm = (
     Record<string, string | number>
   >({});
   const [errorObj, setErrorObj] = useState<Record<string, string>>({});
-  const [currentPin, setCurrentPin] = useState("");
-  const [newPin, setNewPin] = useState("");
-  const [matchedPin, setMatchedPin] = useState(false);
+  // PIN changes live in the separate Security section (PinChangeSection)
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -52,9 +46,6 @@ export const useProfileForm = (
     });
     setUserDataObj({});
     setErrorObj({});
-    setCurrentPin("");
-    setNewPin("");
-    setMatchedPin(false);
   }, [editOpen, initialUser]);
 
   const debouncedValidation = useCallback(
@@ -117,39 +108,11 @@ export const useProfileForm = (
     if (value !== (initialUser.note || ""))
       setUserDataObj((p) => ({ ...p, note: value }));
   };
-  const handleCurrentPin = (e: ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    if (/^\d*$/.test(value)) {
-      setCurrentPin(value);
-      setMatchedPin(Number(value) === initialUser.pin);
-    }
-  };
-  const handleNewPin = (e: ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setNewPin(value);
-    const validation = validatePin(value);
-    if (validation.isValid && Number(value) !== initialUser.pin) {
-      setUserDataObj((p) => ({ ...p, pin: Number(value) }));
-      setErrorObj((prev) => {
-        const next = { ...prev };
-        delete next.pin;
-        return next;
-      });
-    } else {
-      setErrorObj((prev) => ({
-        ...prev,
-        pin: validation.error || "PIN must be different and valid",
-      }));
-    }
-  };
 
   return {
     formData,
     userDataObj,
     errorObj,
-    currentPin,
-    newPin,
-    matchedPin,
     handleName: createFieldHandler(
       "name",
       validationPatterns.name,
@@ -177,8 +140,6 @@ export const useProfileForm = (
     ),
     handlePaymantNote,
     handleNote,
-    handleCurrentPin,
-    handleNewPin,
     userObjKeysExits: (obj: Record<string, unknown>) =>
       !obj || Object.keys(obj).length === 0,
   };

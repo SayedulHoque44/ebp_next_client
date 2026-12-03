@@ -1,5 +1,7 @@
 import api from "@/lib/api";
 import {
+  IChangeUserPinRequest,
+  IChangeUserPinResponse,
   IUser,
   IUserCourseTimesRequest,
   IUserCourseTimesResponse,
@@ -13,6 +15,7 @@ const ENDPOINT = {
   GET_ME: () => `users/getMe`, //POST
   GET_SINGLE_USER: (userId: string) => `/users/${userId}`, //GET
   UPDATE_SINGLE_USER: (userId: string) => `/users/${userId}`, //PATCH
+  CHANGE_USER_PIN: (userId: string) => `/users/${userId}/pin`, //PATCH
   GET_ALL_USERS: () => `/users`, //GET,
   UPDATE_USER_COURSE_TIMES: () => `/courseTimes`, //POST,
   DELETE_SINGLE_USER: (userId: string) => `/users/${userId}`, //DELETE,
@@ -45,6 +48,14 @@ const updateSingleUserHandler = async (
   const response = await api.patch(`${ENDPOINT.UPDATE_SINGLE_USER(userId)}`, {
     ...data,
   });
+  return response.data;
+};
+
+const changeUserPinHandler = async (
+  data: IChangeUserPinRequest,
+  userId: string
+): Promise<IChangeUserPinResponse> => {
+  const response = await api.patch(`${ENDPOINT.CHANGE_USER_PIN(userId)}`, data);
   return response.data;
 };
 
@@ -89,6 +100,7 @@ const UserApis = {
   getMeHandler,
   getSingleUserHandler,
   updateSingleUserHandler,
+  changeUserPinHandler,
   getAllUsersHandler,
   updateUserCourseTimesHandler,
   deleteSingleUserHandler,

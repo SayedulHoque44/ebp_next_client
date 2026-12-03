@@ -9,6 +9,8 @@ import ModernDeviceShow from "./DeviceShow/ModernDeviceShow";
 import ModernUpdateDuration from "./UpdateDuration/ModernUpdateDuration";
 import ModernUpdateUser from "./UpdateUser/ModernUpdateUser";
 import ProfileInfoDisplay from "./UpdateUser/ProfileInfoDisplay";
+import { PinResetForm } from "./UpdateUser/components";
+import { FaLock } from "react-icons/fa";
 import ProfileCard from "./components/ProfileCard";
 import ProfileSection from "./components/ProfileSection";
 import Button from "@/components/ui/Button";
@@ -31,6 +33,10 @@ const Propile = () => {
 
   const singleUser = singleUserResponse?.data as IProfileUser | undefined;
   const userMongoId = singleUser?._id;
+  // PIN can be changed by the user themself or by an Admin (server enforces it)
+  const canChangePin =
+    !!userMongoId &&
+    (loggedUser?._id === userMongoId || loggedUser?.role === "Admin");
 
   if (isLoading) {
     return (
@@ -127,6 +133,12 @@ const Propile = () => {
                   />
                 )}
               </ProfileSection>
+
+              {canChangePin && userMongoId && (
+                <ProfileSection title="Security" icon={FaLock}>
+                  <PinResetForm targetUserId={userMongoId} />
+                </ProfileSection>
+              )}
 
               {singleUser.role !== "Admin" && (
                 <ProfileSection title="Course Duration">

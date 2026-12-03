@@ -94,6 +94,7 @@ Envelope: `{ success: boolean, message: string, data: T }`. Lists: `data = { met
 | Auth | POST `/users/login` {phone,pin,deviceInfo} · POST `/users/register` | P |
 | Me | POST `users/getMe` {deviceInfo} | U |
 | Users | GET `/users` · GET/PATCH/DELETE `/users/:id` · PATCH `/users/device/deleteDevices` | A (GET/PATCH self: U) |
+| User PIN | PATCH `/users/:id/pin` {currentPin?, newPin} → `{reLoginRequired}` (own: currentPin required, then logout → /login; admin: any user) | U (self) / A |
 | Course times | POST `/courseTimes` · DELETE `/courseTimes/:id` | A |
 | Blogs | GET `/blogs` · GET `/blogs/:id` · POST `/blogs` · PATCH/DELETE `/blogs/:id` | GET P, write A |
 | Arguments | GET/POST `/arguments` · PATCH/DELETE `/arguments/:id` | GET U, write A |

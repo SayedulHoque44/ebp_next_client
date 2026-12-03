@@ -3,7 +3,8 @@ export interface IUser {
   name: string;
   phone: string;
   city: string;
-  pin: number;
+  // Only present on GET /users/:id when the logged-in user is Admin (API SEC-04)
+  pin?: number;
   email: string;
   propileImageUrl: string;
   paymentStatus: "paid" | "unPaid" | string;
@@ -20,6 +21,17 @@ export interface IUser {
   logInAttempt: number;
   isDeleted: boolean;
   note: string;
+}
+
+export interface IChangeUserPinRequest {
+  currentPin?: number; // required when changing your own PIN
+  newPin: number;
+}
+
+export interface IChangeUserPinResponse {
+  success: boolean;
+  message: string;
+  data: { reLoginRequired: boolean };
 }
 
 export interface IUserResponse {

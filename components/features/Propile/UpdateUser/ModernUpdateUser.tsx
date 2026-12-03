@@ -5,7 +5,7 @@ import UserHooks from "@/features/User/hooks/user.hooks";
 import toast from "react-hot-toast";
 import { useProfileForm } from "../hooks";
 import { useQueryClient } from "@tanstack/react-query";
-import { BasicInfoForm, AdminFields, PinResetForm, PaymentStatusForm } from "./components";
+import { BasicInfoForm, AdminFields, PaymentStatusForm } from "./components";
 import Button from "@/components/ui/Button";
 import { IProfileUser } from "../types";
 
@@ -56,8 +56,6 @@ const ModernUpdateUser = ({ singleUser, editOpen, setEditOpen }: Props) => {
       group: "organization",
       paymantNote: "off",
       note: "off",
-      currentPin: "current-password",
-      newPin: "new-password",
     }),
     []
   );
@@ -80,7 +78,6 @@ const ModernUpdateUser = ({ singleUser, editOpen, setEditOpen }: Props) => {
       <form onSubmit={handleUpdateUser} className="space-y-8">
         <BasicInfoForm formData={form.formData} errorObj={form.errorObj} handleName={form.handleName} handleEmail={form.handleEmail} handlePhone={form.handlePhone} handleCity={form.handleCity} handleGroup={form.handleGroup} autocompleteMap={autocompleteMap} />
         {loggedUser?.role === "Admin" && <AdminFields formData={form.formData} handlePaymantNote={form.handlePaymantNote} handleNote={form.handleNote} autocompleteMap={autocompleteMap} />}
-        <PinResetForm currentPin={form.currentPin} newPin={form.newPin} matchedPin={form.matchedPin} handleCurrentPin={form.handleCurrentPin} handleNewPin={form.handleNewPin} errorObj={form.errorObj} autocompleteMap={autocompleteMap} />
         <PaymentStatusForm singleUser={singleUser} selectPayment={selectPayment} selectStatus={selectStatus} handlePayment={handlePayment} handleStatus={handleStatus} />
 
         <div className="flex gap-4 border-t border-primary-200 pt-4 sm:pt-8">

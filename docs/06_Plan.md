@@ -68,6 +68,8 @@
 - [ ] 4.25 👤 Decide whether to enable Sentry (set DSN in Vercel)
 - [ ] 4.26 👤 Fill in the success metrics marked [TBD by owner] in 01_PRD
 - [ ] 4.27 👤 Confirm the API cascade rules and the full role list (05_Schema [TBD])
+- [x] 4.28 PIN change moved out of Edit Profile into a **Security** section using the new API `PATCH /users/:id/pin` (server SEC-04). The client no longer reads `user.pin` for PIN checks; own change → logout → /login. Must deploy together with the API change
 
 ## Changelog
 - 2026-11-12 — Created the 6-doc context architecture + CLAUDE.md + .cursorrules from the existing production code. No application code changed. Baseline: tsc ✅ lint ✅.
+- 2026-12-03 — 4.28: Security section (`PinResetForm.tsx` rewritten, `Propile.tsx`), PIN logic removed from `useProfileForm.ts` + `ModernUpdateUser.tsx`, `changeUserPinHandler` / `useChangeUserPinMutation` / types added, `IUser.pin` optional. tsc ✅, eslint ✅ on changed files. Not deployed (deploy with the API).

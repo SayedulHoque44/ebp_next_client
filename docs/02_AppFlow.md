@@ -14,7 +14,7 @@ All route folders are **case-sensitive and live in production — never rename t
 | `/YTFreeVideo` | public | UniContent `YTFreeVideo` | ⚠ header/footer link to `/YTFreevideo` (case differs) |
 | `/App/[id]` | public, static data | `components/features/AppPage/data/apps.data.ts` | ids 1, 2 |
 | `/privacy-policy` | public, static | — | |
-| `/propile/[id]` | page has no guard; component reads `useAuth()` | `GET /users/:id`, `POST /users/getMe` | profile + admin edit |
+| `/propile/[id]` | page has no guard; component reads `useAuth()` | `GET /users/:id`, `POST /users/getMe`, `PATCH /users/:id/pin` | profile + admin edit; **Security** section (self or Admin): PIN change — own change asks Current PIN and logs out → `/login` |
 
 ### Auth
 | Route | Notes |

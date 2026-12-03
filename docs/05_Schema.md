@@ -18,7 +18,7 @@ Common: `_id: string`, `createdAt`/`updatedAt` as ISO strings, `isDeleted` = sof
 | Field | Type | Notes |
 |---|---|---|
 | name, phone, city, email | string | phone is 10 digits (zod) |
-| pin | number | **private** — 4–6 digits; never display or log it |
+| pin? | number | **private** — only returned by `GET /users/:id` to Admins (shown on the admin profile card). Not in getMe/login. Change only via `PATCH /users/:id/pin` |
 | role, status, paymentStatus | enum | drive every gate |
 | group, note, paymantNote | string | admin notes (`paymantNote` spelling is from the API) |
 | propileImageUrl, photoURL | string | |
