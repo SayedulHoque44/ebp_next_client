@@ -72,7 +72,7 @@ export const AppsInfo: AppInfo[] = [
     logoLink:
       "https://d1vstek0gf8y4r.cloudfront.net/Ebp_Assets/qbp_app/Qbp-App-Primary-Logo.png",
     PlayStoreInstallLink:
-      "https://play.google.com/store/apps/details?id=com.recursolve.quiz_bangla_patente",
+      "",
     ApkDownloadLink:
       "https://d1vstek0gf8y4r.cloudfront.net/Ebp_Assets/quiz-bangla-patente-1.0.3(9).apk",
     iosDownLoadLink:

@@ -287,11 +287,11 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
           aria-label="Close sidebar"
         />
         <aside
-          className={`absolute top-0 left-0 h-full w-72 bg-white shadow-2xl transform transition-transform duration-300 ${
+          className={`absolute top-0 left-0 h-full w-72 flex flex-col bg-white shadow-2xl transform transition-transform duration-300 ${
             isSidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
-          <div className="h-20 flex items-center justify-between px-6 border-b border-gray-100">
+          <div className="h-20 shrink-0 flex items-center justify-between px-6 border-b border-gray-100">
             <Logo nameColor={"text-gray-800"} />
             <button
               onClick={handleCloseSidebar}
@@ -301,7 +301,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
               <IoClose size={24} className="text-gray-500" />
             </button>
           </div>
-          <div className="p-4 space-y-1">
+          <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-1">
             {navItems.map((item) => (
               <NavItem
                 key={item.id}
@@ -310,15 +310,15 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                 pathname={pathname}
               />
             ))}
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-100 bg-white">
+          </nav>
+          <div className="shrink-0 p-4 border-t border-gray-100 bg-white">
             <div className="flex items-center gap-3">
               <UserPropile />
-              <div>
-                <p className="text-sm font-semibold text-gray-700">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-gray-700 truncate">
                   {user?.name}
                 </p>
-                <p className="text-xs text-gray-500">{user?.email}</p>
+                <p className="text-xs text-gray-500 truncate">{user?.email}</p>
               </div>
             </div>
           </div>

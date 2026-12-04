@@ -69,7 +69,9 @@
 - [ ] 4.26 👤 Fill in the success metrics marked [TBD by owner] in 01_PRD
 - [ ] 4.27 👤 Confirm the API cascade rules and the full role list (05_Schema [TBD])
 - [x] 4.28 PIN change moved out of Edit Profile into a **Security** section using the new API `PATCH /users/:id/pin` (server SEC-04). The client no longer reads `user.pin` for PIN checks; own change → logout → /login. Must deploy together with the API change
+- [x] 4.29 Mobile dashboard drawer menu didn't scroll (no overflow on the nav list; the profile footer was absolutely positioned over it). The drawer is now a flex column with a scrollable nav and a fixed footer
 
 ## Changelog
 - 2026-11-12 — Created the 6-doc context architecture + CLAUDE.md + .cursorrules from the existing production code. No application code changed. Baseline: tsc ✅ lint ✅.
 - 2026-12-03 — 4.28: Security section (`PinResetForm.tsx` rewritten, `Propile.tsx`), PIN logic removed from `useProfileForm.ts` + `ModernUpdateUser.tsx`, `changeUserPinHandler` / `useChangeUserPinMutation` / types added, `IUser.pin` optional. tsc ✅, eslint ✅ on changed files. Not deployed (deploy with the API).
+- 2026-12-05 — 4.29: `components/layouts/DashboardLayout/index.tsx` mobile drawer → `flex flex-col`, nav `flex-1 min-h-0 overflow-y-auto overscroll-contain`, footer `shrink-0` (no longer absolute). tsc ✅, eslint ✅.
