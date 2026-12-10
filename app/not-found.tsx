@@ -7,11 +7,7 @@ export const metadata: Metadata = {
 };
 
 const NotFound404 = () => {
-  return (
-    <div className="px-[25px] pt-[70px] h-screen bg-base-100">
-      <NotFoundPage />
-    </div>
-  );
+  return <NotFoundPage />;
 };
 
 export default NotFound404;

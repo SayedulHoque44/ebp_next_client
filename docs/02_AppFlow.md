@@ -58,7 +58,8 @@ All route folders are **case-sensitive and live in production — never rename t
 |---|---|
 | `app/loading.tsx` | global loading |
 | `app/error.tsx`, `app/global-error.tsx` | error boundaries (`components/handler/ErrorPage.tsx`) |
-| `app/not-found.tsx` | 404 (`NotFoundPage.tsx`) |
+| `app/not-found.tsx` | 404 (`NotFoundPage.tsx`: 404 + message + Go Home and Refresh buttons) |
+| `app/unavailable/page.tsx` | "Temporarily unavailable" (single self-contained file), noindex; shown by `proxy.ts` (503) while the agency Project Control switch is off; shows the admin message |
 | Redirects | none in `next.config.ts`; no `middleware.ts`/`proxy.ts` |
 
 ## Global layout

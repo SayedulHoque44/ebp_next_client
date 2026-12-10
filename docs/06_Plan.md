@@ -71,6 +71,10 @@
 - [x] 4.28 PIN change moved out of Edit Profile into a **Security** section using the new API `PATCH /users/:id/pin` (server SEC-04). The client no longer reads `user.pin` for PIN checks; own change → logout → /login. Must deploy together with the API change
 - [x] 4.29 Mobile dashboard drawer menu didn't scroll (no overflow on the nav list; the profile footer was absolutely positioned over it). The drawer is now a flex column with a scrollable nav and a fixed footer
 - [x] 4.30 Google search showed the old default Next.js/Vercel triangle favicon: `app/favicon.ico` (create-next-app default) was deleted in 1143e3a, leaving `/favicon.ico` 404 while Google kept its cached icon. Added `app/favicon.ico` (16/32/48 px) generated from the real logo `app/icon.png`
+- [x] 4.32 Redesigned the 404 page (`components/handler/NotFoundPage.tsx`): portable, Tailwind-only (default violet palette, inline SVG, no project imports) with 404 + "Something went wrong" + "Page not found" + Go Home and Refresh buttons
+- [x] 4.33 Portable "temporarily unavailable" page, one self-contained file `app/unavailable/page.tsx` (server component, Tailwind-only, noindex, optional `MESSAGE` constant, "Try again" = link to current URL, no JS needed)
+- [x] 4.34 Site on/off switch: `proxy.ts` reads the agency Project Control status URL (`PROJECT_CONTROL_URL`), 1.5 s timeout, 60 s cache, fail-open; off → `/unavailable` with 503 + `Retry-After` — `proxy.ts` done; tested against a mock (off → 503 + Retry-After + message incl. Bengali; on again; server-off also blocks; hanging/dead URL → site stays on; browser-sent message header ignored)
+- [ ] 4.35 👤 After the agency API is deployed: add EBP in agency Admin → Project control, copy its status URL, set `PROJECT_CONTROL_URL` in the EBP Vercel project (Production), redeploy, then test off/on once
 - [ ] 4.31 👤 After deploy: Google Search Console → URL Inspection on the home page → Request indexing, so Google re-fetches the favicon (can take days–weeks)
 
 ## Changelog
@@ -78,3 +82,7 @@
 - 2026-12-03 — 4.28: Security section (`PinResetForm.tsx` rewritten, `Propile.tsx`), PIN logic removed from `useProfileForm.ts` + `ModernUpdateUser.tsx`, `changeUserPinHandler` / `useChangeUserPinMutation` / types added, `IUser.pin` optional. tsc ✅, eslint ✅ on changed files. Not deployed (deploy with the API).
 - 2026-12-05 — 4.29: `components/layouts/DashboardLayout/index.tsx` mobile drawer → `flex flex-col`, nav `flex-1 min-h-0 overflow-y-auto overscroll-contain`, footer `shrink-0` (no longer absolute). tsc ✅, eslint ✅.
 - 2026-12-10 — 4.30: added `app/favicon.ico` from the EBP logo (was 404; Google still showed the cached Vercel/Next default). No code change.
+- 2026-12-10 — 4.32: 404 page redesign (`NotFoundPage.tsx` rewritten, `app/not-found.tsx` wrapper removed). tsc ✅, eslint ✅.
+- 2026-12-10 — 4.33: `/unavailable` page (single file `app/unavailable/page.tsx`). tsc ✅, eslint ✅, checked in headless Chrome at 1440 px.
+- 2026-12-10 — 4.34: `proxy.ts` site on/off switch + `/unavailable` reads the message header. tsc ✅, eslint ✅, `pnpm build` ✅, end-to-end test against a mock status server ✅. TRD folder/env/security updated.
+- 2026-12-10 — 4.34 follow-up: site ON → `/unavailable` redirects home (307 in `proxy.ts`; page also redirects when the proxy's `x-project-control-off` mark is missing); OFF response adds `X-Robots-Tag: noindex, nofollow`. tsc ✅, eslint ✅, build + mock test ✅ (ON 307, OFF 503 on any page).

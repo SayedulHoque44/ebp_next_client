@@ -1,3 +1,27 @@
+## Site on/off switch (Project Control)
+
+This site can be switched off and on from the agency admin (**Admin →
+Project control**). While off, every page shows `app/unavailable/page.tsx`
+("We'll be back soon", HTTP 503, not indexed); when on, `/unavailable`
+redirects to the homepage. Changes reach the site within about a minute.
+
+Files: `proxy.ts` (checks the status, fails open) + `app/unavailable/page.tsx`.
+Setting: `PROJECT_CONTROL_URL` (server-only; empty = switch disabled).
+
+To use it on another client site:
+
+| # | What | Where it goes in the other project |
+| --- | --- | --- |
+| 1 | `app/unavailable/page.tsx` | `app/unavailable/page.tsx` |
+| 2 | `proxy.ts` | Project root, next to `package.json` (with a `src/` folder: `src/proxy.ts`) |
+| 3 | Environment variable `PROJECT_CONTROL_URL` = URL copied from agency Admin → Project control | That site's Vercel project → Settings → Environment Variables (Production), then **redeploy** |
+
+- Both files are needed (the page alone just redirects home).
+- Next 15 or older: name it `middleware.ts` and export `middleware` instead of `proxy`.
+- Existing `middleware.ts` / `proxy.ts`: merge, don't overwrite.
+- Tailwind v3: `content` must include `./app/**/*.{ts,tsx}`.
+- Test: copied URL shows `"clientEnabled":true` → `/unavailable` redirects home → switch off, wait ~1 min, refresh → unavailable page → switch on.
+
 ## Setup Process
 
 - Inital a empty next.js
