@@ -146,7 +146,7 @@ No `.env.example` exists, and all `.env*` files are gitignored. This table is th
 7. Uploads go only through API-issued presigned URLs. The client never holds AWS credentials. Max file size is 400MB (`fileMaxSize`), chunks are 5MB.
 8. Remote images: only hosts in `next.config.ts` `images.remotePatterns`. Adding a host is a TRD change.
 9. Don't log user objects or tokens (`console.log` of auth responses exists — don't add more).
-10. Site on/off switch (`proxy.ts`) must **fail open**: no URL, timeout (1.5 s), error or non-`false` answer → site stays on. It strips incoming `x-project-control-message` / `x-project-control-off` headers (only the proxy sets them). Site on → `/unavailable` 307 → `/`. Off → 503 + `Retry-After` + `X-Robots-Tag: noindex, nofollow`.
+10. Site on/off switch (`proxy.ts`, Website switch `clientEnabled` only) must **fail open**: no URL, timeout (1.5 s), error or non-`false` answer → site stays on. It strips incoming `x-project-control-message` / `x-project-control-off` headers (only the proxy sets them). Site on → `/unavailable` 307 → `/`. Off → 503 + `Retry-After` + `X-Robots-Tag: noindex, nofollow`.
 
 ## Quality gates
 | Gate | Command | Baseline 2026-11-12 |

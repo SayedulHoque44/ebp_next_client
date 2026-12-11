@@ -86,3 +86,4 @@
 - 2026-12-10 — 4.33: `/unavailable` page (single file `app/unavailable/page.tsx`). tsc ✅, eslint ✅, checked in headless Chrome at 1440 px.
 - 2026-12-10 — 4.34: `proxy.ts` site on/off switch + `/unavailable` reads the message header. tsc ✅, eslint ✅, `pnpm build` ✅, end-to-end test against a mock status server ✅. TRD folder/env/security updated.
 - 2026-12-10 — 4.34 follow-up: site ON → `/unavailable` redirects home (307 in `proxy.ts`; page also redirects when the proxy's `x-project-control-off` mark is missing); OFF response adds `X-Robots-Tag: noindex, nofollow`. tsc ✅, eslint ✅, build + mock test ✅ (ON 307, OFF 503 on any page).
+- 2026-12-11 — `proxy.ts` now follows only the Website switch (`clientEnabled`); Server switch off no longer hides the site (owner). tsc ✅, eslint ✅.
