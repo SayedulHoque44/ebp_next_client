@@ -137,6 +137,7 @@ const VideoSlide = ({
             {thumbnailUrl ? (
               <Image
                 src={thumbnailUrl}
+                unoptimized
                 alt={title}
                 fill
                 className="object-cover"

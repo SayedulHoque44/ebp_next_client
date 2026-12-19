@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
   // Fixed: Moved from experimental.serverComponentsExternalPackages to top-level serverExternalPackages (Next.js 16 requirement)
   // serverExternalPackages: ["@vidstack/react", "media-icons"],
   images: {
+    // Vercel Image Optimization cost control (06_Plan 4.36).
+    // CloudFront sends no Cache-Control, so without this every optimized
+    // variant expired after Next's 4 h default and was transformed again.
+    // Uploaded files get unique (timestamped) URLs, so 31 days is safe.
+    minimumCacheTTL: 2678400, // 31 days
+    // Fewer widths/qualities/formats = fewer variants per image.
+    deviceSizes: [640, 828, 1080, 1200, 1920],
+    imageSizes: [32, 48, 64, 96, 128, 256, 384],
+    qualities: [75],
+    formats: ["image/webp"],
     remotePatterns: [
       {
         protocol: "https",

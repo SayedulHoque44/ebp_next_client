@@ -50,6 +50,7 @@ export const LoginFormFields: React.FC<LoginFormFieldsProps> = ({
             {/* Italian Flag */}
             <Image
               src={mediaProvider.flag}
+              unoptimized
               width={24}
               height={24}
               alt="Italy flag"

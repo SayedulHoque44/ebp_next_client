@@ -144,7 +144,7 @@ No `.env.example` exists, and all `.env*` files are gitignored. This table is th
 5. On 401/403, `lib/api.ts` clears the session. Don't swallow these errors.
 6. Validate every form with zod (`utils/Schemas.ts`) before calling the API.
 7. Uploads go only through API-issued presigned URLs. The client never holds AWS credentials. Max file size is 400MB (`fileMaxSize`), chunks are 5MB.
-8. Remote images: only hosts in `next.config.ts` `images.remotePatterns`. Adding a host is a TRD change.
+8. Remote images: only hosts in `next.config.ts` `images.remotePatterns`. Adding a host is a TRD change. Image Optimization is billed per transformation (Vercel Hobby: 5K/month), so `next.config.ts` keeps `minimumCacheTTL` 31 days, `deviceSizes` ≤ 1920, `qualities: [75]`, `formats: ['image/webp']`. Use `unoptimized` for icons < 10 KB, GIFs and YouTube thumbnails, and give every `fill` / full-width image a real `sizes`. Don't use a `quality` other than 75 (it returns 400).
 9. Don't log user objects or tokens (`console.log` of auth responses exists — don't add more).
 10. Site on/off switch (`proxy.ts`, Website switch `clientEnabled` only) must **fail open**: no URL, timeout (1.5 s), error or non-`false` answer → site stays on. It strips incoming `x-project-control-message` / `x-project-control-off` headers (only the proxy sets them). Site on → `/unavailable` 307 → `/`. Off → 503 + `Retry-After` + `X-Robots-Tag: noindex, nofollow`.
 

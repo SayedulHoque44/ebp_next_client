@@ -116,6 +116,7 @@ const TextSpech = ({
     >
       <Image
         src={mediaProvider.dashboard.sound}
+        unoptimized
         alt="speaker icon"
         width={24}
         height={24}

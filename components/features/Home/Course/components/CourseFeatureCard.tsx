@@ -39,6 +39,7 @@ const CourseFeatureCard: React.FC<CourseFeatureCardProps> = ({
       >
         <Image
           src={icon}
+          unoptimized
           width={100}
           height={100}
           alt={alt}

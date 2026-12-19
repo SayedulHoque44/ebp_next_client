@@ -107,6 +107,7 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             {/* Italian Flag */}
             <Image
               src={mediaProvider.flag.src as string}
+              unoptimized
               alt="Italy flag"
               width={24}
               height={24}

@@ -58,6 +58,7 @@ export const AppDownloadBtn: React.FC<AppDownloadBtnProps> = ({
         >
           <Image
             src={mediaProvider.robot}
+            unoptimized
             className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
             alt="Android"
             width={24}

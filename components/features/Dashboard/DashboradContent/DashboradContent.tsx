@@ -61,6 +61,7 @@ const DashboardCard = memo(
         >
           <Image
             src={icon}
+            unoptimized
             alt={iconAlt}
             width={48}
             height={48}

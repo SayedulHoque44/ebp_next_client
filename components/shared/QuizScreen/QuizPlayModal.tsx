@@ -700,6 +700,7 @@ const QuizPlayModal: React.FC<QuizPlayModalProps> = ({
                                     height={20}
                                     className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform"
                                     src={mediaProvider.dashboard.google.src}
+                                    unoptimized
                                     alt="Translate"
                                   />
                                 </button>
@@ -901,6 +902,7 @@ const QuizPlayModal: React.FC<QuizPlayModalProps> = ({
                     >
                       <Image
                         src={mediaProvider.dashboard.backQuiz.src as string}
+                        unoptimized
                         alt="Previous"
                         className="w-full h-full object-contain"
                         width={48}
@@ -915,6 +917,7 @@ const QuizPlayModal: React.FC<QuizPlayModalProps> = ({
                     >
                       <Image
                         src={mediaProvider.dashboard.nextQuiz.src as string}
+                        unoptimized
                         alt="Next"
                         width={48}
                         height={48}

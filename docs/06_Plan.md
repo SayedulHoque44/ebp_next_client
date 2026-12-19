@@ -75,6 +75,10 @@
 - [x] 4.33 Portable "temporarily unavailable" page, one self-contained file `app/unavailable/page.tsx` (server component, Tailwind-only, noindex, optional `MESSAGE` constant, "Try again" = link to current URL, no JS needed)
 - [x] 4.34 Site on/off switch: `proxy.ts` reads the agency Project Control status URL (`PROJECT_CONTROL_URL`), 1.5 s timeout, 60 s cache, fail-open; off → `/unavailable` with 503 + `Retry-After` — `proxy.ts` done; tested against a mock (off → 503 + Retry-After + message incl. Bengali; on again; server-off also blocks; hanging/dead URL → site stays on; browser-sent message header ignored)
 - [ ] 4.35 👤 After the agency API is deployed: add EBP in agency Admin → Project control, copy its status URL, set `PROJECT_CONTROL_URL` in the EBP Vercel project (Production), redeploy, then test off/on once
+- [x] 4.36 Cut Vercel image transformations (≈4.1K of 5K/month): `minimumCacheTTL` 31 days (CloudFront sends no Cache-Control, so variants were re-transformed every 4 h), fewer `deviceSizes`/`imageSizes`, `qualities: [75]`, webp only; `unoptimized` on YouTube thumbnails + small local icons/GIFs (18 images); real `sizes` on book covers, course-video banner, blog hero, poster popup. `remotePatterns` left as-is (old DB image URLs may use `i.ibb.co`/query strings)
+- [ ] 4.37 👤 ~1 week after deploying 4.36: compare Vercel Observability → Image Optimization (transformations, cache writes) with the week before
+- [ ] 4.38 👤 Optional: set `Cache-Control: public, max-age=31536000` on S3/CloudFront objects (faster browser caching)
+- [ ] 4.39 `components/features/Dashboard/PatenteBooks/SingleBook.jsx` is dead legacy code (react-router-dom imports, not imported anywhere). Delete after owner OK
 - [ ] 4.31 👤 After deploy: Google Search Console → URL Inspection on the home page → Request indexing, so Google re-fetches the favicon (can take days–weeks)
 
 ## Changelog
@@ -87,3 +91,4 @@
 - 2026-12-10 — 4.34: `proxy.ts` site on/off switch + `/unavailable` reads the message header. tsc ✅, eslint ✅, `pnpm build` ✅, end-to-end test against a mock status server ✅. TRD folder/env/security updated.
 - 2026-12-10 — 4.34 follow-up: site ON → `/unavailable` redirects home (307 in `proxy.ts`; page also redirects when the proxy's `x-project-control-off` mark is missing); OFF response adds `X-Robots-Tag: noindex, nofollow`. tsc ✅, eslint ✅, build + mock test ✅ (ON 307, OFF 503 on any page).
 - 2026-12-11 — `proxy.ts` now follows only the Website switch (`clientEnabled`); Server switch off no longer hides the site (owner). tsc ✅, eslint ✅.
+- 2026-12-20 — 4.36: image transformation cost cut (`next.config.ts` images + 22 one-line `unoptimized`/`sizes` additions in 18 components). tsc ✅, lint ✅, `pnpm build` ✅, `next start` check: optimizer returns `max-age=2678400`, icons served from `/_next/static/media`, home page renders. TRD security rule 8 updated.

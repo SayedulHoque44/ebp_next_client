@@ -77,6 +77,7 @@ const CourseVideo: React.FC = () => {
                     <Image
                       fill
                       src={`${EBP_Images_CDN_BaseUrl}Course-Video/CVBannar.png`}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                       alt="Course Banner"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />

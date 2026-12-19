@@ -77,6 +77,7 @@ export const DashboardIcon = ({
   return (
     <Image
       src={iconSrc as string}
+      unoptimized
       alt=""
       className={`shrink-0 ${className}`}
       style={{ width: size, height: size, objectFit: "contain" }}

@@ -32,6 +32,7 @@ const CustomPlayButton = ({
           {/* Play icon - responsive sizing */}
           <Image
             src={mediaProvider.play}
+            unoptimized
             width={100}
             height={100}
             className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 lg:h-7 lg:w-7"

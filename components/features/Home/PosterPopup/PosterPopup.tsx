@@ -74,6 +74,7 @@ const PosterPopup = () => {
         </button>
         <Image
           src={poster.url}
+          sizes="(max-width: 640px) 92vw, 600px"
           alt={poster.name}
           width={900}
           height={1200}

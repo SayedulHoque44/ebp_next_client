@@ -435,6 +435,7 @@ const RipassoErrori = () => {
                                       height={20}
                                       className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform"
                                       src={mediaProvider.dashboard.google.src}
+                                      unoptimized
                                       alt="Translate"
                                     />
                                   </button>

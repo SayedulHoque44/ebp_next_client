@@ -115,6 +115,7 @@ export const BlogHero: React.FC<BlogHeroProps> = ({
         >
           <Image
             src={imageUrl}
+            sizes="(max-width: 1024px) 100vw, 1024px"
             alt={title}
             width={1200}
             height={500}

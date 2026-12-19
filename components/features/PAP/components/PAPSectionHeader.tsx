@@ -29,6 +29,7 @@ export const PAPSectionHeader: React.FC<PAPSectionHeaderProps> = ({
       {iconSrc && (
         <Image
           src={iconSrc}
+          unoptimized
           className={iconHeight}
           alt={iconAlt}
           width={100}

@@ -114,6 +114,7 @@ const Book = ({ book, href }: BookProps) => {
         <Image
           className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
           src={coverImage}
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           alt={title}
           fill
         />

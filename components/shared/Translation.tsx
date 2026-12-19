@@ -83,6 +83,7 @@ const TranslationInModal = ({ text, component }: TranslationInModalProps) => {
           <div className="flex gap-3 items-center">
             <Image
               src={mediaProvider.dashboard.italy}
+              unoptimized
               alt="Italy flag"
               width={28}
               height={28}
@@ -90,6 +91,7 @@ const TranslationInModal = ({ text, component }: TranslationInModalProps) => {
             />
             <Image
               src={mediaProvider.dashboard.rightArrow}
+              unoptimized
               alt="Arrow"
               width={20}
               height={20}
@@ -97,6 +99,7 @@ const TranslationInModal = ({ text, component }: TranslationInModalProps) => {
             />
             <Image
               src={mediaProvider.dashboard.bangladesh}
+              unoptimized
               alt="Bangladesh flag"
               width={28}
               height={28}
