@@ -78,6 +78,8 @@
 - [x] 4.36 Cut Vercel image transformations (≈4.1K of 5K/month): `minimumCacheTTL` 31 days (CloudFront sends no Cache-Control, so variants were re-transformed every 4 h), fewer `deviceSizes`/`imageSizes`, `qualities: [75]`, webp only; `unoptimized` on YouTube thumbnails + small local icons/GIFs (18 images); real `sizes` on book covers, course-video banner, blog hero, poster popup. `remotePatterns` left as-is (old DB image URLs may use `i.ibb.co`/query strings)
 - [ ] 4.37 👤 ~1 week after deploying 4.36: compare Vercel Observability → Image Optimization (transformations, cache writes) with the week before
 - [ ] 4.38 👤 Optional: set `Cache-Control: public, max-age=31536000` on S3/CloudFront objects (faster browser caching)
+- [x] 4.40 API now caps `limit` at 100 (server SEC-17): `limit: 1000` → `limit: 100` in 11 places, 8 files under `components/features/Dashboard/` (admin QuizManagment Arguments/Quizzes/Topics lists + Single* and index quiz-image pickers, admin UniContent, student QuizPerArgument). Deploy together with the server change
+- [ ] 4.41 Paging for lists that can exceed 100 (follow-up to 4.40): admin quiz-image pickers (6 calls, newest 100 only), admin Quizzes and Topics lists (fixed `page: 1`, first 100 only); check Arguments/QuizPerArgument/UniContent counts. 👤 say which admin screens need all records
 - [ ] 4.39 `components/features/Dashboard/PatenteBooks/SingleBook.jsx` is dead legacy code (react-router-dom imports, not imported anywhere). Delete after owner OK
 - [ ] 4.31 👤 After deploy: Google Search Console → URL Inspection on the home page → Request indexing, so Google re-fetches the favicon (can take days–weeks)
 
@@ -92,3 +94,4 @@
 - 2026-12-10 — 4.34 follow-up: site ON → `/unavailable` redirects home (307 in `proxy.ts`; page also redirects when the proxy's `x-project-control-off` mark is missing); OFF response adds `X-Robots-Tag: noindex, nofollow`. tsc ✅, eslint ✅, build + mock test ✅ (ON 307, OFF 503 on any page).
 - 2026-12-11 — `proxy.ts` now follows only the Website switch (`clientEnabled`); Server switch off no longer hides the site (owner). tsc ✅, eslint ✅.
 - 2026-12-20 — 4.36: image transformation cost cut (`next.config.ts` images + 22 one-line `unoptimized`/`sizes` additions in 18 components). tsc ✅, lint ✅, `pnpm build` ✅, `next start` check: optimizer returns `max-age=2678400`, icons served from `/_next/static/media`, home page renders. TRD security rule 8 updated.
+- 2026-12-26 — 4.40: `limit: 1000` → `limit: 100` in 11 places (8 files) to match the server's new 100 cap (SEC-17). tsc ✅, eslint (changed files) ✅. Lists > 100 records show the first 100 until 4.41. Not deployed.

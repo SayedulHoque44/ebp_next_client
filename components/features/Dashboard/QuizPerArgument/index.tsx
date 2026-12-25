@@ -27,7 +27,7 @@ const QuizPerArgument = () => {
   const queryParams = useMemo<IArgumentGetArgumentsRequest>(() => {
     const requestParams: IArgumentGetArgumentsRequest = {
       page,
-      limit: 1000,
+      limit: 100,
       sort: "createdAt",
       count: true,
       isDeleted: false,

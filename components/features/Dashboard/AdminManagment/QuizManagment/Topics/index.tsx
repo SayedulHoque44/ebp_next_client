@@ -67,7 +67,7 @@ const Topics = memo(() => {
   const queryParams = useMemo<ITopicGetTopicsRequest>(() => {
     const requestParams: ITopicGetTopicsRequest = {
       page: 1,
-      limit: 1000,
+      limit: 100,
       sort: "createdAt",
       count: true,
       isDeleted: false,
@@ -213,7 +213,7 @@ const CreateTopicModal = memo(({ ArgId }: CreateTopicModalProps) => {
       queryKey: [QUERY_KEY.QUIZ_IMAGES],
       params: {
         page: 1,
-        limit: 1000,
+        limit: 100,
         sort: "-createdAt",
       },
       options: {

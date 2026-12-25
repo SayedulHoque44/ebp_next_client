@@ -37,7 +37,7 @@ const Arguments = memo(() => {
   const queryParams = useMemo<Partial<IArgumentGetArgumentsRequest> & { page: number; limit: number; sort: string; count: boolean; isDeleted: boolean }>(() => {
     const requestParams: Partial<IArgumentGetArgumentsRequest> & { page: number; limit: number; sort: string; count: boolean; isDeleted: boolean } = {
       page,
-      limit: 1000,
+      limit: 100,
       sort: "createdAt",
       count: true,
       isDeleted: false,
@@ -195,7 +195,7 @@ const CreateModal = memo(() => {
       queryKey: [QUERY_KEY.QUIZ_IMAGES],
       params: {
         page: 1,
-        limit: 1000,
+        limit: 100,
         sort: "-createdAt",
       },
       options: {

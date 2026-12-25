@@ -69,7 +69,7 @@ const UniContent = () => {
   const queryParams = useMemo<IUniContentGetUniContentRequest>(() => {
     const requestParams: IUniContentGetUniContentRequest = {
       page,
-      limit: 1000,
+      limit: 100,
       sort: "createdAt",
     };
 

@@ -32,7 +32,7 @@ import lockImg from "@/assets/Images/padlock.png";
 // Constants
 const QUIZ_IMAGE_QUERY_PARAMS = {
   page: 1,
-  limit: 1000,
+  limit: 100,
   sort: "-createdAt",
 };
 

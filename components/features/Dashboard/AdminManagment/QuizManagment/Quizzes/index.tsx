@@ -51,7 +51,7 @@ const Quizzes = memo(({ topic }: QuizzesProps) => {
   const queryParams = useMemo<IQuizGetQuizzesRequest>(() => {
     const requestParams: IQuizGetQuizzesRequest = {
       page: 1,
-      limit: 1000,
+      limit: 100,
       sort: "createdAt",
     };
 
@@ -249,7 +249,7 @@ const CreateQuizModal = memo(({ topic }: CreateQuizModalProps) => {
       queryKey: [QUERY_KEY.QUIZ_IMAGES],
       params: {
         page: 1,
-        limit: 1000,
+        limit: 100,
         sort: "-createdAt",
       },
       options: {
