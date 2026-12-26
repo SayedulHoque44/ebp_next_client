@@ -44,6 +44,7 @@ const VideoShowSection: React.FC<VideoShowSectionProps> = ({
       page: page,
       limit: itemsPerPage,
       RefId: id,
+      fields: "title,url,description",
     },
   });
 

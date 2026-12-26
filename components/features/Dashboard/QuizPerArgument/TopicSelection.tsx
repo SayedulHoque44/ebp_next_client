@@ -40,6 +40,8 @@ const TopicSelection = () => {
       { name: "sort", value: "createdAt,_id" },
       { name: "isDeleted", value: false },
       { name: "count", value: true },
+      // Only what the topic cards show (no theory text)
+      { name: "fields", value: "title,image" },
       ...filterParams,
     ],
     [filterParams]

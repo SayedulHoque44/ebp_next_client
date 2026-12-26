@@ -119,6 +119,8 @@ export interface ISubContentGetSubContentsRequest {
   limit?: number;
   searchTerm?: string;
   sort?: string;
+  /** Comma separated field names to return (default: all) */
+  fields?: string;
 }
 
 export interface ISubContentResponse {

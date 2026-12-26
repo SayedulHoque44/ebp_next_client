@@ -87,6 +87,7 @@ const VideoContainer2: React.FC = () => {
         { name: "page", value: 1 },
         { name: "sort", value: "createdAt" },
         { name: "RefId", value: partId },
+        { name: "fields", value: "title,url" },
       ],
       options: {
         enabled: !!partId,
@@ -99,6 +100,7 @@ const VideoContainer2: React.FC = () => {
     params: [
       { name: "sort", value: "createdAt" },
       { name: "_id", value: partId },
+      { name: "fields", value: "title" },
     ],
     options: {
       enabled: !!partId,

@@ -30,6 +30,7 @@ const CourseVideo: React.FC = () => {
         name: "contentType",
         value: contentTypeObj.CourseVideo,
       },
+      { name: "fields", value: "title,description" },
     ],
     options: {
       enabled: true,

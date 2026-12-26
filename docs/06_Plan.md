@@ -74,6 +74,9 @@
 - [ ] 4.48 Load on demand: quiz modal, video players, swiper, PosterPopup/PinnedBlog, sweetalert2, Sentry (≈60 KB gzip loaded while no DSN is set)
 - [ ] 4.49 Home page: fetch blogs/videos/poster on the server with revalidation, so visitors don't wait for the API. ⚠ Next's fetch cache stores only status 200 and the API returns 201 → use page `revalidate`/`unstable_cache`
 - [ ] 4.50 Dashboard: get course times with getMe instead of a second request (dep: server adds an optional field)
+- [x] 4.51 Ask the API only for the fields a page shows (`fields=`): topic selection, course video parts + lessons, content pages, private videos, video sliders, Cerca. Chapter list left as is: it shares its cache key with the admin page
+- [x] 4.52 Dashboard, Profile and Patente Books share one cached user (`QUERY_KEY.SINGLE_USER`); before, the dashboard had its own key and missed profile edits. ⚠ A page that shows a new field from a trimmed list must add it to that page's `fields`
+- [ ] 4.53 Send the light options for exams, topic cards and videos (dep: server 4.N48 deployed first)
 
 ### Launch / operations 👤
 - [ ] 4.25 👤 Decide whether to enable Sentry (set DSN in Vercel)
@@ -108,3 +111,4 @@
 - 2026-12-26 — 4.40: `limit: 1000` → `limit: 100` in 11 places (8 files) to match the server's new 100 cap (SEC-17). tsc ✅, eslint (changed files) ✅. Lists > 100 records show the first 100 until 4.41. Not deployed.
 - 2026-12-26 — Performance review (with the server repo): static code, existing `.next` build sizes, a few public GETs. Added 4.42–4.50. No code changed.
 - 2026-12-26 — 4.42 + 4.44 fixed; 4.43 closed as a wrong finding. tsc ✅, eslint (changed files) ✅. Topic loader run against live GET data: 565 of 565 in 6 requests (was 100). Reconnect tested in headless Chrome with a fake API: old code unmounts the page, new code does not. Not deployed.
+- 2026-12-27 — 4.51 + 4.52 (12 files). tsc ✅, eslint (changed files) ✅. Live GET data with and without `fields`: every field the UI uses is identical in 10 requests; topic cards 28.5 → 8.2 KB gzip per 100. Headless Chrome with a fake API: one user request across dashboard, books and course video. Not deployed.

@@ -35,6 +35,9 @@ const Book = ({ book, href }: BookProps) => {
     params: { userId: user?._id || "" },
     options: {
       enabled: !!user?._id,
+      // The dashboard already loaded this user: reuse it, refresh it when older
+      // than the default staleTime (1 minute)
+      refetchOnMount: true,
     },
   });
 

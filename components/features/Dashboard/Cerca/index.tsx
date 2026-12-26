@@ -55,13 +55,13 @@ const fetchQuizSearchResults = async ({ queryKey }: { queryKey: any[] }) => {
   // Parallel API calls for better performance
   const [res, vero, falso] = await Promise.all([
     api.get(
-      `/Quizzes?page=${page}&limit=10&sort=createdAt&searchTerm=${encodedSearch}`
+      `/Quizzes?page=${page}&limit=10&sort=createdAt&searchTerm=${encodedSearch}&fields=question,answer,image,authorAudio`
     ),
     api.get(
-      `/Quizzes?page=1&limit=1&sort=createdAt&searchTerm=${encodedSearch}&answer=V`
+      `/Quizzes?page=1&limit=1&sort=createdAt&searchTerm=${encodedSearch}&answer=V&fields=answer`
     ),
     api.get(
-      `/Quizzes?page=1&limit=1&sort=createdAt&searchTerm=${encodedSearch}&answer=F`
+      `/Quizzes?page=1&limit=1&sort=createdAt&searchTerm=${encodedSearch}&answer=F&fields=answer`
     ),
   ]);
 

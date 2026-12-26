@@ -31,6 +31,7 @@ const YTVideoSliderContainer = ({
       limit: limit,
       sort: sorting,
       RefId: RefId,
+      fields: "title,url,description",
     },
   });
 

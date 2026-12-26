@@ -10,6 +10,7 @@ import UpComingCourseTime from "./UpComingCourseTime/UpComingCourseTime";
 import useAuth from "@/features/Auth/hooks/useAuth";
 import UserHooks from "@/features/User/hooks/user.hooks";
 import { IUserCourse } from "@/features/User/interface/user.interface";
+import { QUERY_KEY } from "@/constants/constendData";
 
 interface DashboardWrapperProps {
   children: React.ReactNode;
@@ -22,7 +23,8 @@ const DashboardWrapper = ({ children }: DashboardWrapperProps) => {
 
   const { data: singleUserResponse, isLoading: isSingleUserLoading } =
     UserHooks.useGetSingleUserQuery({
-      queryKey: ["dashboard-single-user", loggedUser?._id || ""],
+      // Same key as Profile and Patente Books, so the user is loaded only once
+      queryKey: [QUERY_KEY.SINGLE_USER, loggedUser?._id || ""],
       params: { userId: loggedUser?._id || "" },
       options: { enabled: !!loggedUser?._id },
     });

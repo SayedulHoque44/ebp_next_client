@@ -28,7 +28,8 @@ const Propile = () => {
     UserHooks.useGetSingleUserQuery({
       queryKey: ["single-user", userId || ""],
       params: { userId: userId || "" },
-      options: { enabled: !!userId },
+      // refetchOnMount: refresh the copy loaded by the dashboard when it is stale
+      options: { enabled: !!userId, refetchOnMount: true },
     });
 
   const singleUser = singleUserResponse?.data as IProfileUser | undefined;

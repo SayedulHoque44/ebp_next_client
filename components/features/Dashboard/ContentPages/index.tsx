@@ -24,6 +24,7 @@ const ContentPages: React.FC = () => {
     params: [
       { name: "sort", value: "createdAt" },
       { name: "_id", value: uniContentId },
+      { name: "fields", value: "title,description" },
     ],
     options: {
       enabled: !!uniContentId,
@@ -38,6 +39,7 @@ const ContentPages: React.FC = () => {
         { name: "limit", value: 10 },
         { name: "page", value: page },
         { name: "RefId", value: uniContentId },
+        { name: "fields", value: "imageUrl" },
       ],
       options: {
         enabled: !!uniContentId,

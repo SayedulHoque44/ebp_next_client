@@ -32,6 +32,7 @@ const PrivateVideos: React.FC = () => {
       { name: "page", value: page },
       { name: "limit", value: itemsPerPage },
       { name: "RefId", value: "66a5f14fcef6bbd5277663da" },
+      { name: "fields", value: "title,url,description" },
     ],
     options: {
       enabled: true,
