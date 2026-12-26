@@ -36,9 +36,8 @@ const TopicSelection = () => {
 
   const baseParams = useMemo(
     () => [
-      { name: "page", value: 1 },
-      { name: "limit", value: 1000 },
-      { name: "sort", value: "createdAt" },
+      // _id breaks ties, so topics keep the same order across pages
+      { name: "sort", value: "createdAt,_id" },
       { name: "isDeleted", value: false },
       { name: "count", value: true },
       ...filterParams,

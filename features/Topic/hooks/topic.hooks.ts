@@ -135,7 +135,7 @@ const useGetTopicsByArgumentIds = ({
     IGetTopicsByArgumentIdsRequest
   >(
     [...queryKey],
-    TopicManagementApis.getTopicsByArgumentIdsHandler,
+    TopicManagementApis.getAllTopicsByArgumentIdsHandler,
     params,
     options
   );

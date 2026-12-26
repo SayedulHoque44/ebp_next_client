@@ -94,6 +94,44 @@ const getTopicsByArgumentIdsHandler = async (
   return response.data;
 };
 
+// The API returns at most 100 records per request, so load every page and
+// return them as one list. If any page fails the whole request fails, so a
+// partial list is never shown as complete.
+const TOPICS_PAGE_SIZE = 100;
+const getAllTopicsByArgumentIdsHandler = async (
+  data: IGetTopicsByArgumentIdsRequest
+): Promise<IGetTopicsByArgumentIdsResponse> => {
+  const getPage = (page: number) =>
+    getTopicsByArgumentIdsHandler({
+      ...data,
+      params: [
+        ...(data.params ?? []),
+        { name: "page", value: page },
+        { name: "limit", value: TOPICS_PAGE_SIZE },
+      ],
+    });
+
+  const firstPage = await getPage(1);
+  const { total, limit } = firstPage.data.meta;
+  const pageCount = Math.ceil(total / (limit || TOPICS_PAGE_SIZE));
+  if (pageCount <= 1) return firstPage;
+
+  const otherPages = await Promise.all(
+    Array.from({ length: pageCount - 1 }, (_, i) => getPage(i + 2))
+  );
+
+  // Keyed by _id so a topic can't appear twice if the data changes mid-load
+  const topics = new Map<string, ITopic>();
+  [firstPage, ...otherPages].forEach((response) =>
+    response.data.result.forEach((topic) => topics.set(topic._id, topic))
+  );
+
+  return {
+    ...firstPage,
+    data: { ...firstPage.data, result: [...topics.values()] },
+  };
+};
+
 const TopicManagementApis = {
   getAllTopicsHandler,
   getTopicsByIdHandler,
@@ -101,6 +139,7 @@ const TopicManagementApis = {
   createArgTopicHandler,
   deleteSingleTopicHandler,
   getTopicsByArgumentIdsHandler,
+  getAllTopicsByArgumentIdsHandler,
 };
 
 export default TopicManagementApis;

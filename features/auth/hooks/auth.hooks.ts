@@ -131,8 +131,16 @@ const useAuthDataDefine = () => {
     },
   });
 
+  // Only the first load blocks the page. A background refetch (e.g. after a
+  // network reconnect) must not show the full-screen loader: that would unmount
+  // the current page and lose a quiz in progress.
   useEffect(() => {
-    if (isFetching && !!accessToken && typeof window !== "undefined") {
+    if (
+      isFetching &&
+      !!accessToken &&
+      typeof window !== "undefined" &&
+      !useAuthStore.getState().user
+    ) {
       setIsLoading(true);
     }
   }, [isFetching, accessToken, setIsLoading]);

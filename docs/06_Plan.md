@@ -64,6 +64,17 @@
 - [ ] 4.23 Introduce a test runner (Vitest + Testing Library) for guards and `utils` — needs a TRD update and owner approval
 - [ ] 4.24 Re-enable the husky pre-push `pnpm build` (or a CI build) once build time is acceptable
 
+### Performance plan (review 2026-12-26; one step per deploy, measure before/after)
+- [x] 4.42 **Live bug:** `QuizPerArgument/TopicSelection.tsx` asked for `limit: 1000`, the API caps at 100 and there are 565 topics → choosing about 3+ chapters hid topics. Now loads every page (`getAllTopicsByArgumentIdsHandler`, 100 per request, sort `createdAt,_id`). (`CourseVideo.tsx` also sends 1000; 28 records, harmless today)
+- [x] 4.43 Shared query keys: **not a bug, no code change.** `useGetBlogs` and `useGetSubContents` already append `params` to the key, so the home blogs/sliders, VideoContainer2 and Private Videos do not collide. Other list keys checked: no collision found
+- [x] 4.44 Full-screen loader on every getMe refetch (`auth.hooks.ts` + `PrivateRoute`): a network reconnect unmounted the current page (a quiz in progress was lost). The loader now shows only while there is no user yet
+- [ ] 4.45 Simulation + RipassoErrori: remove the `refetch()` 50 ms after enabling (double request / old quiz shown first when cached)
+- [ ] 4.46 Longer `staleTime` for content (arguments, topics, UniContent, QnA, systems); keep user, stats and quiz data as they are; check admin edits still invalidate
+- [ ] 4.47 Replace `moment-timezone` (13 files, ≈114 KB gzip on 25 of 34 built pages) with `Intl`/a small helper. Keep the exact date output and time zone (TRD update)
+- [ ] 4.48 Load on demand: quiz modal, video players, swiper, PosterPopup/PinnedBlog, sweetalert2, Sentry (≈60 KB gzip loaded while no DSN is set)
+- [ ] 4.49 Home page: fetch blogs/videos/poster on the server with revalidation, so visitors don't wait for the API. ⚠ Next's fetch cache stores only status 200 and the API returns 201 → use page `revalidate`/`unstable_cache`
+- [ ] 4.50 Dashboard: get course times with getMe instead of a second request (dep: server adds an optional field)
+
 ### Launch / operations 👤
 - [ ] 4.25 👤 Decide whether to enable Sentry (set DSN in Vercel)
 - [ ] 4.26 👤 Fill in the success metrics marked [TBD by owner] in 01_PRD
@@ -95,3 +106,5 @@
 - 2026-12-11 — `proxy.ts` now follows only the Website switch (`clientEnabled`); Server switch off no longer hides the site (owner). tsc ✅, eslint ✅.
 - 2026-12-20 — 4.36: image transformation cost cut (`next.config.ts` images + 22 one-line `unoptimized`/`sizes` additions in 18 components). tsc ✅, lint ✅, `pnpm build` ✅, `next start` check: optimizer returns `max-age=2678400`, icons served from `/_next/static/media`, home page renders. TRD security rule 8 updated.
 - 2026-12-26 — 4.40: `limit: 1000` → `limit: 100` in 11 places (8 files) to match the server's new 100 cap (SEC-17). tsc ✅, eslint (changed files) ✅. Lists > 100 records show the first 100 until 4.41. Not deployed.
+- 2026-12-26 — Performance review (with the server repo): static code, existing `.next` build sizes, a few public GETs. Added 4.42–4.50. No code changed.
+- 2026-12-26 — 4.42 + 4.44 fixed; 4.43 closed as a wrong finding. tsc ✅, eslint (changed files) ✅. Topic loader run against live GET data: 565 of 565 in 6 requests (was 100). Reconnect tested in headless Chrome with a fake API: old code unmounts the page, new code does not. Not deployed.
