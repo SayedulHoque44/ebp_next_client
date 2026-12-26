@@ -12,12 +12,14 @@ import {
   IQuizResponse,
   IQuizzesResponse,
   IUserPlayedQuizzesReq,
+  IUserPlayedQuiz,
 } from "../interface/quiz.interfaces";
 import {
   QueryObserverOptions,
   UseMutationOptions,
 } from "@tanstack/react-query";
 import { useApiQuery } from "@/lib/hooks/useApiQuery";
+import { useApiInfiniteQuery } from "@/lib/hooks/useApiInfiniteQuery";
 import { QuizApis } from "../apis/quiz.apis";
 import { useApiMutation } from "@/lib/hooks/useApiMutation";
 
@@ -165,6 +167,26 @@ const useGetUserPlayedQuizzes = ({
   >([...queryKey], QuizApis.getUserPlayedQuizzesHandler, params, options);
 };
 
+// Same list as above, loaded page after page (see useApiInfiniteQuery)
+const useGetUserPlayedQuizzesInfinite = ({
+  queryKey = [],
+  params,
+  options,
+}: {
+  queryKey: (string | number)[];
+  params: Omit<IGetUserPlayedQuizzesRequest, "page">;
+  options?: Parameters<
+    typeof useApiInfiniteQuery<IUserPlayedQuiz, IGetUserPlayedQuizzesRequest>
+  >[3];
+}) => {
+  return useApiInfiniteQuery<IUserPlayedQuiz, IGetUserPlayedQuizzesRequest>(
+    [...queryKey],
+    QuizApis.getUserPlayedQuizzesHandler,
+    params,
+    options
+  );
+};
+
 const useGetRandomPlayedQuizzes = (
   options?: QueryObserverOptions<
   IGetRandomPlayedQuizzesResponse,
@@ -226,6 +248,7 @@ const QuizHooks = {
   useCreateQuiz,
   useDeleteSingleQuiz,
   useGetUserPlayedQuizzes,
+  useGetUserPlayedQuizzesInfinite,
   useGetRandomPlayedQuizzes,
   useCreateUserPlayedQuiz,
   useGetSingleUserQuizStatistics,

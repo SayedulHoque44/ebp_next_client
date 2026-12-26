@@ -18,74 +18,75 @@ import {
 } from "../AdminManagment/QuizManagment/Quizzes/SingleQuiz";
 import TextSpech from "@/components/shared/TextSpech";
 import TranslationInModal from "@/components/shared/Translation";
-import { Pagination } from "antd";
+import InfiniteScroll from "@/components/shared/InfiniteScroll";
 import { BsArrowRight } from "react-icons/bs";
 import QuizPlayModal from "@/components/shared/QuizScreen/QuizPlayModal";
 import useIsLocked from "@/hooks/useIsLocked";
 import QuizHooks from "@/features/Quiz/hooks/quiz.hooks";
-import { IGetUserPlayedQuizzesRequest } from "@/features/Quiz/interface/quiz.interfaces";
 import { QUERY_KEY } from "@/constants/constendData";
 import { mediaProvider } from "@/constants/mediaProvider";
 
+// Newest first; _id breaks ties (a whole quiz is saved at the same moment), so
+// no item repeats or goes missing between pages
+const LIST_PARAMS = { limit: 20, sort: "-createdAt,_id", isCorrect: false };
+const LIST_QUERY_KEY = [QUERY_KEY.USER_PLAYED_QUIZZES, "infinite"];
+
+// Skeleton loader component
+const QuizCardSkeleton = () => (
+  <div className="relative rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col gap-3 border bg-slate-50/80 border-white/70 backdrop-blur-md ring-1 ring-slate-200/80">
+    <div className="absolute -top-1 right-3">
+      <Skeleton width={80} height={24} className="rounded-full" />
+    </div>
+    <div className="flex items-start gap-3">
+      <div className="absolute -top-1 md:-top-3 left-0 flex-shrink-0">
+        <Skeleton circle width={36} height={36} className="md:w-9 md:h-9" />
+      </div>
+      <div className="flex-1 space-y-3 ml-10 md:ml-12">
+        <div className="flex items-center gap-2 mb-2">
+          <Skeleton width={16} height={16} circle />
+          <Skeleton width={120} height={16} />
+        </div>
+        <Skeleton count={2} height={20} />
+        <Skeleton height={96} width={96} className="rounded-xl" />
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <Skeleton width={150} height={32} className="rounded-lg" />
+          <Skeleton width={150} height={32} className="rounded-lg" />
+        </div>
+        <div className="flex items-center gap-2 sm:gap-2.5 md:gap-3">
+          <Skeleton circle width={40} height={40} />
+          <Skeleton circle width={40} height={40} />
+          <Skeleton circle width={40} height={40} />
+          <Skeleton circle width={40} height={40} />
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 const RipassoErrori = () => {
-  const [filterParams, setFilterParams] = useState<
-    Array<{ name: string; value: string | number | boolean }>
-  >([]);
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
   const isLocked = useIsLocked();
 
-  // Convert filter params to request object
-  const queryParams = useMemo<IGetUserPlayedQuizzesRequest>(() => {
-    const requestParams: IGetUserPlayedQuizzesRequest = {
-      page,
-      limit,
-      sort: "-createdAt",
-      isCorrect: false,
-    };
-
-    filterParams.forEach((param) => {
-      if (param.name === "searchTerm") {
-        requestParams.searchTerm = param.value as string;
-      }
-    });
-
-    return requestParams;
-  }, [page, limit, filterParams]);
-
-  // Create stable query key
-  const queryKey = useMemo(
-    () => [
-      QUERY_KEY.USER_PLAYED_QUIZZES,
-      page,
-      limit,
-      ...filterParams.map((p) => `${p.name}:${p.value}`),
-    ],
-    [page, limit, filterParams],
-  );
-
   const {
-    data: userQuizPlayed,
+    items: playedQuizData,
+    total,
     isLoading: isUserQuizPlayedLoading,
-    isFetching,
+    isError,
+    isFetchingNextPage,
+    hasNextPage,
+    loadMore,
     refetch: refetchUserQuizPlayed,
-  } = QuizHooks.useGetUserPlayedQuizzes({
-    queryKey: queryKey as any,
-    params: queryParams,
+  } = QuizHooks.useGetUserPlayedQuizzesInfinite({
+    queryKey: LIST_QUERY_KEY,
+    params: LIST_PARAMS,
     options: {
-      refetchOnWindowFocus: true,
+      // The student may have played a quiz on another page
+      refetchOnMount: "always",
     },
   });
 
   const [isQuizModalOpen, setIsQuizModalOpen] = useState(false);
   const [shouldFetchQuiz, setShouldFetchQuiz] = useState(false);
   const [newQuizData, setNewQuizData] = useState<any[]>([]);
-
-  const playedQuizData = useMemo(
-    () => userQuizPlayed?.data?.result || [],
-    [userQuizPlayed],
-  );
-  const metaData = useMemo(() => userQuizPlayed?.data?.meta, [userQuizPlayed]);
 
   // Fetch quiz data only when shouldFetchQuiz is true
   const {
@@ -95,16 +96,9 @@ const RipassoErrori = () => {
     refetch: refetchRandomPlayedQuiz,
   } = QuizHooks.useGetRandomPlayedQuizzes({
     enabled: shouldFetchQuiz,
+    // New random questions must not replace a quiz that is being played
+    refetchOnReconnect: false,
   });
-
-  // Reset to page 1 when filters change
-  useEffect(() => {
-    if (filterParams.length > 0 || page !== 1) {
-      setTimeout(() => {
-        setPage(1);
-      }, 0);
-    }
-  }, [filterParams]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Trigger refetch when shouldFetchQuiz becomes true (to get fresh data)
   useEffect(() => {
@@ -144,23 +138,6 @@ const RipassoErrori = () => {
     setNewQuizData([]); // Clear old data
     setShouldFetchQuiz(true);
     setIsQuizModalOpen(true);
-  }, []);
-
-  // Search handler
-  const onSearch = useCallback((value: string) => {
-    setFilterParams((prev) => {
-      const searchItemRemove = prev.filter(
-        (item) => item.name !== "searchTerm",
-      );
-      if (value && value.trim()) {
-        return [
-          ...searchItemRemove,
-          { name: "searchTerm", value: value.trim() },
-        ];
-      } else {
-        return searchItemRemove;
-      }
-    });
   }, []);
 
   // Transform playedQuizData to match QuizResult structure
@@ -247,41 +224,8 @@ const RipassoErrori = () => {
     }
   }, []);
 
-  // Skeleton loader component
-  const QuizCardSkeleton = () => (
-    <div className="relative rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col gap-3 border bg-slate-50/80 border-white/70 backdrop-blur-md ring-1 ring-slate-200/80">
-      <div className="absolute -top-1 right-3">
-        <Skeleton width={80} height={24} className="rounded-full" />
-      </div>
-      <div className="flex items-start gap-3">
-        <div className="absolute -top-1 md:-top-3 left-0 flex-shrink-0">
-          <Skeleton circle width={36} height={36} className="md:w-9 md:h-9" />
-        </div>
-        <div className="flex-1 space-y-3 ml-10 md:ml-12">
-          <div className="flex items-center gap-2 mb-2">
-            <Skeleton width={16} height={16} circle />
-            <Skeleton width={120} height={16} />
-          </div>
-          <Skeleton count={2} height={20} />
-          <Skeleton height={96} width={96} className="rounded-xl" />
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <Skeleton width={150} height={32} className="rounded-lg" />
-            <Skeleton width={150} height={32} className="rounded-lg" />
-          </div>
-          <div className="flex items-center gap-2 sm:gap-2.5 md:gap-3">
-            <Skeleton circle width={40} height={40} />
-            <Skeleton circle width={40} height={40} />
-            <Skeleton circle width={40} height={40} />
-            <Skeleton circle width={40} height={40} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
-  // Don't show empty state while loading
   const showEmptyState =
-    !isFetching && !isUserQuizPlayedLoading && !transformedQuizData.length;
+    !isUserQuizPlayedLoading && !isError && !transformedQuizData.length;
 
   return (
     <div className="  flex justify-center px-2 sm:px-4 pt-5 pb-24 sm:pt-8 sm:pb-28">
@@ -301,11 +245,11 @@ const RipassoErrori = () => {
                   Rivedi le tue risposte e migliora le tue prestazioni
                 </p>
               </div>
-              {metaData?.total !== undefined && (
+              {total !== undefined && (
                 <div className="text-sm text-slate-600 sm:text-right">
                   Totale:{" "}
                   <span className="font-semibold text-slate-800">
-                    {metaData.total}
+                    {total}
                   </span>{" "}
                   quiz
                 </div>
@@ -318,9 +262,9 @@ const RipassoErrori = () => {
           <h3 className="text-slate-700 font-semibold text-base">
             Le tue risposte
           </h3>
-          {isFetching || isUserQuizPlayedLoading ? (
+          {isUserQuizPlayedLoading ? (
             <div className="space-y-5">
-              {[...Array(limit)].map((_, index) => (
+              {[...Array(5)].map((_, index) => (
                 <QuizCardSkeleton key={index} />
               ))}
             </div>
@@ -331,7 +275,19 @@ const RipassoErrori = () => {
               </p>
             </div>
           ) : (
-            <div className="space-y-5">
+            <InfiniteScroll
+              className="space-y-5"
+              hasMore={!!hasNextPage}
+              onLoadMore={loadMore}
+              isLoadingMore={isFetchingNextPage}
+              isError={isError}
+              loader={<QuizCardSkeleton />}
+              endMessage={
+                <p className="text-center text-sm text-slate-500 py-4">
+                  Hai visto tutti i quiz
+                </p>
+              }
+            >
               {transformedQuizData.map((item: any, index: number) => {
                 const status = getStatus(item);
                 const colors = palette[status as keyof typeof palette];
@@ -496,53 +452,36 @@ const RipassoErrori = () => {
                   </div>
                 );
               })}
-
-              {transformedQuizData.length > 0 && (
-                <div className="fixed bottom-6 sm:bottom-8 md:bottom-10 right-6 sm:right-8 md:right-10 z-50 cursor-pointer">
-                  <div
-                    onClick={handleStartQuiz}
-                    className="px-4 sm:px-5 md:px-6 py-2.5 sm:py-3 bg-P-primary hover:bg-blue-600 text-white rounded-full shadow-lg flex items-center gap-2 sm:gap-3 transition-all transform hover:scale-105"
-                  >
-                    <span className="font-medium text-sm sm:text-base">
-                      Riprova i Quiz
-                    </span>
-                    <BsArrowRight size={20} />
-                  </div>
-                </div>
-              )}
-              {/* Quiz Play Modal */}
-              <QuizPlayModal
-                quizData={newQuizData}
-                isLoading={
-                  isRandomPlayedQuizLoading || isRandomPlayedQuizFetching
-                }
-                isOpen={isQuizModalOpen}
-                onClose={handleCloseModal}
-                quizType={"fixed"}
-                manualeEnabled={true}
-                traduzioneEnabled={true}
-              />
-            </div>
+            </InfiniteScroll>
           )}
         </div>
 
-        {/* Pagination */}
-        {metaData?.totalPages && metaData.totalPages > 1 && (
-          <div className="flex justify-center pt-4">
-            <Pagination
-              current={page}
-              onChange={(value) => setPage(value)}
-              pageSize={limit}
-              total={metaData?.total || 0}
-              showSizeChanger
-              onShowSizeChange={(current, size) => {
-                setLimit(size);
-                setPage(1);
-              }}
-              pageSizeOptions={["5", "10", "20", "50"]}
-            />
+        {/* Outside the list: a list update must never close a running quiz */}
+        {transformedQuizData.length > 0 && (
+          <div className="fixed bottom-6 sm:bottom-8 md:bottom-10 right-6 sm:right-8 md:right-10 z-50 cursor-pointer">
+            <div
+              onClick={handleStartQuiz}
+              className="px-4 sm:px-5 md:px-6 py-2.5 sm:py-3 bg-P-primary hover:bg-blue-600 text-white rounded-full shadow-lg flex items-center gap-2 sm:gap-3 transition-all transform hover:scale-105"
+            >
+              <span className="font-medium text-sm sm:text-base">
+                Riprova i Quiz
+              </span>
+              <BsArrowRight size={20} />
+            </div>
           </div>
         )}
+        {/* Quiz Play Modal */}
+        <QuizPlayModal
+          quizData={newQuizData}
+          isLoading={
+            isRandomPlayedQuizLoading || isRandomPlayedQuizFetching
+          }
+          isOpen={isQuizModalOpen}
+          onClose={handleCloseModal}
+          quizType={"fixed"}
+          manualeEnabled={true}
+          traduzioneEnabled={true}
+        />
       </div>
     </div>
   );

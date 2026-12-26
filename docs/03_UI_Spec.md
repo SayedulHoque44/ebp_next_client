@@ -71,6 +71,7 @@ Shared wrappers: `components/ui/Typography.tsx`, `components/shared/SectionHeade
 | Confirm dialogs | sweetalert2 (`Swal.fire`) — legacy | — |
 | Toasts | `utils/toast.ts` → `successToast` / `errorToast` (sonner) | **use these**; `react-hot-toast` is legacy and its Toaster is not mounted, so its toasts never render (06_Plan 4.15) |
 | Skeletons | `components/shared/SkeletonLoader/*` | loading |
+| Infinite lists | `components/shared/InfiniteScroll.tsx` + `lib/hooks/useApiInfiniteQuery.ts` (example: `Dashboard/RipassoErrori`) | loading more / error with retry / end message |
 | Quiz | `components/shared/QuizScreen/QuizPlayModal.tsx`, `QuizResult.tsx` | — |
 
 ## Accessibility checklist (WCAG 2.1 AA)

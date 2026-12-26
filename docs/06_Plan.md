@@ -77,6 +77,8 @@
 - [x] 4.51 Ask the API only for the fields a page shows (`fields=`): topic selection, course video parts + lessons, content pages, private videos, video sliders, Cerca. Chapter list left as is: it shares its cache key with the admin page
 - [x] 4.52 Dashboard, Profile and Patente Books share one cached user (`QUERY_KEY.SINGLE_USER`); before, the dashboard had its own key and missed profile edits. ⚠ A page that shows a new field from a trimmed list must add it to that page's `fields`
 - [ ] 4.53 Send the light options for exams, topic cards and videos (dep: server 4.N48 deployed first)
+- [x] 4.54 Ripasso Errori shows every wrong answer with infinite scroll (it stopped at 10: the page read `meta.totalPages`, the API sends `totalPage`). Reusable `InfiniteScroll` + `useApiInfiniteQuery`. A reconnect no longer replaces the questions of a running quiz
+- [ ] 4.55 Admin UserManagment reads `meta.totalPages` too, so its page-reset never runs; fix it and the client types
 
 ### Launch / operations 👤
 - [ ] 4.25 👤 Decide whether to enable Sentry (set DSN in Vercel)
@@ -112,3 +114,4 @@
 - 2026-12-26 — Performance review (with the server repo): static code, existing `.next` build sizes, a few public GETs. Added 4.42–4.50. No code changed.
 - 2026-12-26 — 4.42 + 4.44 fixed; 4.43 closed as a wrong finding. tsc ✅, eslint (changed files) ✅. Topic loader run against live GET data: 565 of 565 in 6 requests (was 100). Reconnect tested in headless Chrome with a fake API: old code unmounts the page, new code does not. Not deployed.
 - 2026-12-27 — 4.51 + 4.52 (12 files). tsc ✅, eslint (changed files) ✅. Live GET data with and without `fields`: every field the UI uses is identical in 10 requests; topic cards 28.5 → 8.2 KB gzip per 100. Headless Chrome with a fake API: one user request across dashboard, books and course video. Not deployed.
+- 2026-12-27 — 4.54 (4 files, 2 new). tsc ✅, eslint (changed files) ✅. Headless Chrome with a fake API: 47 of 47 items, no duplicates, failed page recovers with "Riprova", empty list, running quiz survives a tab switch and a reconnect. Not deployed. Added 4.55.
